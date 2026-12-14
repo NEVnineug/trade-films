@@ -87,7 +87,7 @@
 <section class="section" aria-labelledby="sale-title">
   <div class="container">
     <div class="section-head">
-      <div class="section-head__title"><span class="eyebrow" style="color:var(--orange-dark)">Акції</span><h2 class="h2" id="sale-title" style="margin-top:14px">Знижки до −{{ specials|map(attribute='discount')|max }}% на плівки</h2></div>
+      <div class="section-head__title"><span class="eyebrow" style="color: var(--orange-text)">Акції</span><h2 class="h2" id="sale-title" style="margin-top:14px">Знижки до −{{ specials|map(attribute='discount')|max }}% на плівки</h2></div>
       <div style="display:flex;gap:16px;align-items:center"><a class="link-arrow" href="{{ R }}specials/">Усі акції {{ m.arrow() }}</a>
         <div class="scroller__nav"><button class="round-btn" type="button" data-prev="sale" aria-label="Назад"><svg><use href="#i-left"/></svg></button><button class="round-btn" type="button" data-next="sale" aria-label="Вперед"><svg><use href="#i-right"/></svg></button></div></div>
     </div>
