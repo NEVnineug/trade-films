@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block main %}
+{% call m.page_head(crumbs, 'Каталог лекал', 'Викрійки для оклейки кузова та інтер’єру авто плівкою. Оберіть марку, модель і рік — менеджер підтвердить наявність лекал і вартість.', R) %}
+<div class="page-head__meta"><span><svg><use href="#i-car"/></svg><b>{{ n_brands }}</b>&nbsp;марок авто</span><span><svg><use href="#i-pattern"/></svg><b>{{ n_models }}</b>&nbsp;моделей у базі</span><span><svg><use href="#i-layers"/></svg>Кузов та інтер’єр</span></div>
+{% endcall %}
+<section class="section">
+  <div class="container patterns patterns--light">
+    <div>
+      <span class="eyebrow">Як замовити</span>
+      <h2 class="h2" style="margin:14px 0 26px">Три кроки до точної викрійки</h2>
+      <div class="steps steps--v">
+        <div class="step"><h3>Оберіть авто</h3><p>Марка, модель і рік випуску — з нашої бази лекал.</p></div>
+        <div class="step"><h3>Вкажіть елементи</h3><p>Бампер, капот, крила, фари, дзеркала, пороги, стійки, дах або інтер’єр.</p></div>
+        <div class="step"><h3>Отримайте підтвердження</h3><p>Менеджер перевірить наявність викрійки, назве вартість і узгодить деталі.</p></div>
+      </div>
+      <div class="note" style="margin-top:28px"><svg><use href="#i-info"/></svg><div>Не знайшли своє авто у списку? Напишіть нам у <a class="text-teal" style="font-weight:700" href="{{ S.telegram }}" target="_blank" rel="noopener">Telegram</a> або <a class="text-teal" style="font-weight:700" href="{{ S.viber }}">Viber</a> — перевіримо наявність вручну.</div></div>
+    </div>
+    {% include 'partials/patterns_widget.html' %}
+  </div>
+</section>
+<section class="section section--bg" aria-labelledby="pb-title">
+  <div class="container">
+    <div class="section-head"><div class="section-head__title"><span class="eyebrow">База лекал</span><h2 class="h2" id="pb-title" style="margin-top:14px">Марки авто в базі</h2></div><p class="muted" style="margin:0;max-width:420px">{{ n_brands }} марок і {{ n_models }} моделей. Оберіть авто у формі вище, щоб замовити викрійку.</p></div>
+    <ul class="brand-cloud">{% for b in all_brands %}<li>{{ b|replace('_',' ') }} <small>{{ PATTERNS_DATA[b]|length }}</small></li>{% endfor %}</ul>
+  </div>
+</section>
+{% set lead_title = 'Потрібна плівка під викрійку?' %}
+{% set lead_text = 'Підберемо серію антигравійної плівки BRAWIX, XPEL чи VAVILON під ваше авто, розрахуємо метраж і вартість.' %}
+{% set lead_type = 'Консультація: лекала' %}{% set lead_topic = 'Замовлення лекал' %}
+{% include 'partials/lead_section.html' %}
+{% endblock %}

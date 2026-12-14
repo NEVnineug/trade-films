@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+{% block preload %}<link rel="preload" as="image" href="{{ p.gallery[0] }}" fetchpriority="high">{% endblock %}
+{% block main %}
+{% set u0 = p.units[0] %}
+{% set ulabels = {'m': 'На відріз', 'roll': 'Рулон', 'pc': 'Штука'} %}
+<div class="container" style="padding-top:20px">{{ m.crumbs_nav(crumbs, R) }}</div>
+<div class="container product">
+  <div class="gallery" data-gallery>
+    <div class="gallery__main">
+      <img src="{{ p.gallery[0] }}" alt="{{ p.name }}" width="800" height="800" fetchpriority="high">
+      {% if p.gallery|length > 1 %}
+      <button class="round-btn prev" type="button" aria-label="Попереднє фото"><svg><use href="#i-left"/></svg></button>
+      <button class="round-btn next" type="button" aria-label="Наступне фото"><svg><use href="#i-right"/></svg></button>
+      <span class="gallery__count">1 / {{ p.gallery|length }}</span>
+      {% endif %}
+      {% if p.sale %}<span class="badge badge--sale" style="position:absolute;left:14px;top:14px">−{{ p.discount }}%</span>{% endif %}
+    </div>
+    {% if p.gallery|length > 1 %}
+    <div class="gallery__thumbs">
+      {% for g in p.gallery %}<button type="button" data-src="{{ g }}" {% if loop.first %}class="is-active"{% endif %} aria-label="Фото {{ loop.index }}"><img src="{{ g }}" alt="" width="84" height="84" loading="lazy" decoding="async"></button>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="buy">
+    <div class="buy__top">
+      {% if p.brand_main %}<span class="buy__brand">{{ p.brand_main }}</span>{% endif %}
+      {% if p.stock %}<span class="stock">В наявності</span>{% else %}<span class="stock stock--out">Під замовлення</span>{% endif %}
+    </div>
+    <h1>{{ p.name }}</h1>
+    {% if p.short %}<p class="muted" style="margin:0">{{ p.short }}{% if p.short|length > 90 %}… <a href="#opys" class="text-teal" style="font-weight:700">Детальніше</a>{% endif %}</p>{% endif %}
+    {% if p.keyspecs %}
+    <div class="buy__keyspecs">{% for k, v in p.keyspecs %}<div><small>{{ k|replace(' (мкм)','') }}</small><b>{{ v|replace(' мікрон',' мкм') }}</b></div>{% endfor %}</div>
+    {% endif %}
+
+    <div class="buybox" data-buybox='{{ buy|tojson }}'>
+      {% if u0.price %}
+        <div class="buybox__prices">
+          {% for u in p.units %}
+          <div class="buybox__price{% if p.sale %} buybox__price--sale{% endif %}">
+            {% if p.sale and loop.first %}<del>{{ p.old|money(p.cur) }}</del>{% endif %}
+            <small>{% if u.u == 'm' %}За метр погонний{% elif u.u == 'roll' %}За рулон{% if p.roll_len %} {{ p.roll_len }} м{% endif %}{% else %}Ціна{% endif %}</small>
+            <strong>{{ u.price|money(p.cur) }}</strong>
+          </div>
+          {% endfor %}
+        </div>
+        {% if p.units|length > 1 %}
+        <div class="unit-toggle" role="group" aria-label="Одиниця замовлення">
+          {% for u in p.units %}<button type="button" data-unit="{{ u.u }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ ulabels[u.u] }}</button>{% endfor %}
+        </div>
+        {% endif %}
+        <div class="buybox__row">
+          <div class="qty"><button type="button" data-step="-1" aria-label="Менше">−</button><input type="number" min="1" value="1" inputmode="numeric" data-qty aria-label="Кількість"><button type="button" data-step="1" aria-label="Більше">+</button></div>
+          <button class="btn btn--primary btn--lg" type="button" data-buy><svg><use href="#i-cart-plus"/></svg>Додати до замовлення</button>
+        </div>
+        <div class="buybox__total"><span data-unit-note></span><span>Разом: <b data-total>{{ u0.price|money(p.cur) }}</b></span></div>
+        {% if p.cur == 'USD' %}<p class="small muted" style="margin:10px 0 0">Ціни вказані в доларах США. Менеджер підтвердить наявність і суму до оплати.</p>{% endif %}
+      {% else %}
+        <div class="buybox__prices"><div class="buybox__price"><small>Ціна</small><strong style="font-size:1.8rem">За запитом</strong></div></div>
+        <p class="small muted" style="margin:0 0 16px">Вартість залежить від обсягу та умов співпраці. Залиште номер — менеджер назве актуальну ціну.</p>
+        <button class="btn btn--primary btn--lg btn--block" type="button" data-open="lead-modal" data-topic="Запит ціни" data-title="Запит ціни" data-product="{{ p.name }}">Дізнатися ціну</button>
+      {% endif %}
+      <div class="buybox__alt">
+        <a class="msg-btn msg-btn--tg" href="{{ S.telegram }}" target="_blank" rel="noopener"><svg><use href="#i-telegram"/></svg>Telegram</a>
+        <a class="msg-btn msg-btn--viber" href="{{ S.viber }}"><svg><use href="#i-viber"/></svg>Viber</a>
+      </div>
+      <div data-form-box>
+        <form class="oneclick" data-lead="Купити в 1 клік" data-success-title="Дякуємо! Ми передзвонимо" data-success-text="Менеджер зв'яжеться з вами, щоб підтвердити замовлення." novalidate>
+          <span class="label">Швидке замовлення — залиште номер, ми передзвонимо</span>
+          <div class="field" style="flex:1;min-width:180px;gap:0"><label class="sr-only" for="oc-phone">Телефон</label><input class="input" id="oc-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="+380 (__) ___-__-__"><span class="field__error">Вкажіть коректний номер</span></div>
+          <input type="hidden" name="product" data-label="Товар" value="{{ p.name }}">
+          <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+          <button class="btn btn--navy" type="submit">Купити в 1 клік</button>
+        </form>
+      </div>
+    </div>
+    <ul class="assure">
+      <li><svg><use href="#i-truck"/></svg><span><b>Відправка в день замовлення</b> — щодня, крім неділі, до 18:00. Плівка на відріз — у міцних тубусах.</span></li>
+      <li><svg><use href="#i-card"/></svg><span><b>Зручна оплата</b> — при отриманні, на рахунок (у т.ч. з ПДВ), готівкою або онлайн.</span></li>
+      <li><svg><use href="#i-shield"/></svg><span><b>Оригінальна продукція</b> з сертифікатами на відповідність якості.</span></li>
+      <li><svg><use href="#i-return"/></svg><span><b>Обмін і повернення — 14 днів</b> (крім відрізу, нарізаного під ваш розмір). <a class="text-teal" href="{{ R }}povernennya-ta-obmin/">Умови</a></span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="container ptabs">
+  <nav class="ptabs__nav" aria-label="Розділи товару">
+    {% if p.body %}<a href="#opys">Опис</a>{% endif %}
+    {% if p.specs %}<a href="#harakterystyky">Характеристики</a>{% endif %}
+    <a href="#dostavka">Доставка і оплата</a>
+    {% if p.pdfs %}<a href="#dokumenty">Документи</a>{% endif %}
+  </nav>
+  {% if p.body %}
+  <section class="psec" id="opys"><h2>Опис</h2><div class="prose">{{ body_html(p.body) }}</div></section>
+  {% endif %}
+  {% if p.specs %}
+  <section class="psec" id="harakterystyky"><h2>Характеристики</h2>
+    <table class="specs"><tbody>{% for k, v in p.specs %}<tr><th scope="row">{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</tbody></table>
+  </section>
+  {% endif %}
+  <section class="psec" id="dostavka"><h2>Доставка і оплата</h2>
+    <div class="info-cards">
+      <div class="info-card"><h3><svg><use href="#i-truck"/></svg>Нова Пошта</h3><p>Відправляємо щодня (крім неділі) у день оформлення до 18:00. Замовлення у неділю чи свято — наступного робочого дня.</p></div>
+      <div class="info-card"><h3><svg><use href="#i-pin"/></svg>Самовивіз і кур’єр</h3><p>Самовивіз з офісів у Києві, Дніпрі, Одесі, Тернополі. Кур’єр компанії в цих містах — 15–60 хвилин після підтвердження замовлення.</p></div>
+      <div class="info-card"><h3><svg><use href="#i-card"/></svg>Оплата</h3><p>Накладений платіж НП, на розрахунковий рахунок (у т.ч. з ПДВ для юросіб), готівкою або онлайн.</p></div>
+      <div class="info-card"><h3><svg><use href="#i-globe"/></svg>За кордон</h3><p>Офіси в Німеччині, Грузії, Латвії та Литві. Доставляємо в будь‑яку точку Європи.</p></div>
+    </div>
+    <a class="link-arrow" style="margin-top:18px" href="{{ R }}dostavka-ta-oplata/">Детальніше про доставку {{ m.arrow() }}</a>
+  </section>
+  {% if p.pdfs %}
+  <section class="psec" id="dokumenty"><h2>Документи</h2>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">{% for d in p.pdfs %}<a class="doc-link" href="{{ S.origin }}/{{ d }}" target="_blank" rel="noopener"><svg><use href="#i-pdf"/></svg>{% if 'Warranty' in d %}Гарантійні умови{% elif 'ertif' in d %}Сертифікат{% else %}{{ d.split('/')[-1]|replace('.pdf','')|replace('_',' ')|replace('%20',' ') }}{% endif %} (PDF)</a>{% endfor %}</div>
+  </section>
+  {% endif %}
+</div>
+
+{% if related %}
+<section class="section" aria-labelledby="rel-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__title"><span class="eyebrow">{{ c.name }}</span><h2 class="h2" id="rel-title" style="margin-top:14px">Схожі товари</h2></div>
+      <div style="display:flex;gap:16px;align-items:center"><a class="link-arrow" href="{{ R }}{{ c.path }}">Вся категорія {{ m.arrow() }}</a>
+      <div class="scroller__nav"><button class="round-btn" type="button" data-prev="rel" aria-label="Назад"><svg><use href="#i-left"/></svg></button><button class="round-btn" type="button" data-next="rel" aria-label="Вперед"><svg><use href="#i-right"/></svg></button></div></div>
+    </div>
+    <div class="scroller" data-scroller="rel"><div class="scroller__track">{% for x in related %}{{ m.pcard(x, R) }}{% endfor %}</div></div>
+  </div>
+</section>
+{% endif %}
+
+{% set lead_title = 'Потрібна допомога з вибором?' %}
+{% set lead_text = 'Розповімо про відмінності між серіями, розрахуємо потрібний метраж і підготуємо індивідуальну пропозицію.' %}
+{% set lead_type = 'Консультація по товару' %}
+{% include 'partials/lead_section.html' %}
+
+<div class="buybar" aria-hidden="false">
+  <div style="flex:1;min-width:0"><div class="small muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</div><b style="font-family:var(--ff-display);font-size:1.2rem">{% if u0.price %}{{ u0.price|money(p.cur) }}{% if u0.u == 'm' %}<small class="muted" style="font-family:var(--ff-body);font-size:.8rem"> / м.п.</small>{% endif %}{% else %}За запитом{% endif %}</b></div>
+  {% if u0.price %}<button class="btn btn--primary" type="button" data-buy>У замовлення</button>{% else %}<button class="btn btn--primary" type="button" data-open="lead-modal" data-topic="Запит ціни" data-title="Запит ціни" data-product="{{ p.name }}">Дізнатися ціну</button>{% endif %}
+</div>
+{% endblock %}

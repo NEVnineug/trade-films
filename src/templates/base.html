@@ -1,0 +1,295 @@
+{% import 'partials/macros.html' as m %}
+<!DOCTYPE html>
+<html lang="uk" data-root="{{ R }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+{% if noindex %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+<meta name="theme-color" content="#01193e">
+<meta property="og:type" content="{{ 'product' if p else 'website' }}">
+<meta property="og:site_name" content="Trade Films">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ og_image or (S.url ~ 'assets/img/ui/hero-1280.webp') }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ R }}assets/img/ui/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ R }}assets/img/ui/icon-180.png">
+<link rel="manifest" href="{{ R }}site.webmanifest">
+<link rel="preload" href="{{ R }}assets/fonts/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ R }}assets/fonts/opensans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="{{ S.origin }}" crossorigin>
+{% block preload %}{% endblock %}
+<link rel="stylesheet" href="{{ R }}assets/css/site.css?v={{ V }}">
+<script>window.TF_CONFIG={leadEndpoint:'api/lead.php',telegram:'{{ S.telegram }}',viber:'{{ S.viber }}',phone:'{{ S.phone }}',phoneLabel:'{{ S.phone_label }}'};</script>
+{% for item in ld or [] %}<script type="application/ld+json">{{ item|json }}</script>
+{% endfor %}
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+<a class="skip-link" href="#main">Перейти до змісту</a>
+{% include 'partials/icons.html' %}
+
+<div class="topbar">
+  <div class="container">
+    <div class="topbar__group">
+      <span class="topbar__hours" data-hours><span data-hours-label>Пн–Пт 9:00–18:00, Сб 10:00–14:00</span></span>
+      <span>Відправка Новою Поштою в день замовлення до 18:00</span>
+    </div>
+    <div class="topbar__group">
+      <a href="{{ R }}katalog-lekal/"><svg><use href="#i-pattern"/></svg>Каталог лекал</a>
+      <a href="{{ R }}prajsy/"><svg><use href="#i-pdf"/></svg>Прайси</a>
+      <a href="{{ S.telegram }}" target="_blank" rel="noopener"><svg><use href="#i-telegram"/></svg>Telegram</a>
+      <a href="{{ S.viber }}"><svg><use href="#i-viber"/></svg>Viber</a>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="logo" href="{{ HOME }}" aria-label="Trade Films — на головну">{{ LOGO }}</a>
+    <nav class="nav" aria-label="Головне меню">
+      <div class="nav__item" data-mega>
+        <a class="nav__link" href="{{ R }}katalog/" aria-expanded="false" aria-haspopup="true" {% if page_path.startswith('katalog/') and page_path != 'katalog-lekal/' %}aria-current="page"{% endif %}>Каталог<svg><use href="#i-down"/></svg></a>
+        <div class="mega" role="region" aria-label="Каталог">
+          <div class="container mega__inner">
+            {% for c in CATS %}
+            <div class="mega__col">
+              <h3><a href="{{ R }}{{ c.path }}">{{ c.name }} <small>{{ c.count }}</small></a></h3>
+              {% if c.brands %}<ul>{% for bs, bn in c.brands if c.brand_counts.get(bn) %}<li><a href="{{ R }}{{ c.path }}{{ bs }}/">{{ bn }}</a></li>{% endfor %}</ul>{% endif %}
+            </div>
+            {% endfor %}
+            <div class="mega__col"><h3><a href="{{ R }}specials/" class="accent">Акції та розпродаж</a></h3><h3><a href="{{ R }}katalog-lekal/">Каталог лекал</a></h3></div>
+            <a class="mega__promo" href="{{ R }}katalog-lekal/">
+              <img src="{{ R }}assets/img/cat/gwagon.webp" alt="" loading="lazy" width="700" height="440">
+              <h3>База лекал</h3>
+              <p>Викрійки для кузова та інтер’єру — оберіть авто і замовте онлайн.</p>
+              <span class="btn btn--primary btn--sm">Підібрати лекала</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <a class="nav__link nav__link--sale" href="{{ R }}specials/" {% if page_path == 'specials/' %}aria-current="page"{% endif %}>Акції</a>
+      <a class="nav__link" href="{{ R }}katalog-lekal/" {% if page_path == 'katalog-lekal/' %}aria-current="page"{% endif %}>Лекала</a>
+      <a class="nav__link" href="{{ R }}prajsy/" {% if page_path == 'prajsy/' %}aria-current="page"{% endif %}>Прайси</a>
+      <a class="nav__link" href="{{ R }}shkola/" {% if page_path == 'shkola/' %}aria-current="page"{% endif %}>Школа</a>
+      <a class="nav__link" href="{{ R }}pro-nas/" {% if page_path == 'pro-nas/' %}aria-current="page"{% endif %}>Про нас</a>
+      <a class="nav__link" href="{{ R }}kontakti/" {% if page_path == 'kontakti/' %}aria-current="page"{% endif %}>Контакти</a>
+    </nav>
+    <div class="header__actions">
+      <div class="header__phone"><a href="tel:{{ S.phone }}">{{ S.phone_label }}</a><span>Консультація безкоштовно</span></div>
+      <button class="icon-btn icon-btn--search" type="button" data-search-open aria-label="Пошук по каталогу"><svg><use href="#i-search"/></svg></button>
+      <button class="icon-btn" type="button" data-open="cart" aria-label="Кошик"><svg><use href="#i-cart"/></svg><span class="icon-btn__count" data-cart-count>0</span></button>
+      <button class="btn btn--primary btn--sm header__cta" type="button" data-open="lead-modal" data-topic="Консультація">Консультація</button>
+      <button class="icon-btn burger" type="button" data-open="menu" aria-label="Меню"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+{% block prefooter %}{% endblock %}
+
+<footer class="footer">
+  <div class="container footer__top">
+    <div class="footer__brand">
+      <a class="logo" href="{{ HOME }}" aria-label="Trade Films">{{ LOGO }}</a>
+      <p>Постачальник захисних і тонувальних плівок. Офіційний дистриб'ютор BRAWIX і XPEL в Україні. Офіси в Україні та Європі.</p>
+      <div class="socials">
+        <a href="{{ S.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
+        <a href="{{ S.facebook }}" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a>
+        <a href="{{ S.youtube }}" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-youtube"/></svg></a>
+        <a href="{{ S.tiktok }}" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tiktok"/></svg></a>
+        <a href="{{ S.telegram }}" target="_blank" rel="noopener" aria-label="Telegram"><svg><use href="#i-telegram"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h3>Каталог</h3>
+      <ul>{% for c in CATS %}<li><a href="{{ R }}{{ c.path }}">{{ c.name }}</a></li>{% endfor %}<li><a href="{{ R }}specials/">Акції та розпродаж</a></li></ul>
+    </div>
+    <div>
+      <h3>Компанія</h3>
+      <ul>
+        <li><a href="{{ R }}pro-nas/">Про нас</a></li>
+        <li><a href="{{ R }}pro-nas/#history">Історія</a></li>
+        <li><a href="{{ R }}shkola/">Школа поклейки</a></li>
+        <li><a href="{{ R }}katalog-lekal/">Каталог лекал</a></li>
+        <li><a href="{{ R }}prajsy/">Прайс-листи</a></li>
+        <li><a href="{{ R }}kontakti/">Контакти</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Покупцям</h3>
+      <ul>
+        <li><a href="{{ R }}dostavka-ta-oplata/">Доставка та оплата</a></li>
+        <li><a href="{{ R }}povernennya-ta-obmin/">Повернення та обмін</a></li>
+        <li><a href="{{ R }}publichna-oferta/">Публічна оферта</a></li>
+        <li><a href="{{ R }}polityka-konfidencijnosti/">Політика конфіденційності</a></li>
+      </ul>
+    </div>
+    <div class="footer__contacts">
+      <h3>Контакти</h3>
+      <a class="footer__phone" href="tel:{{ S.phone }}">{{ S.phone_label }}</a><br>
+      <a href="mailto:{{ S.email }}">{{ S.email }}</a>
+      <dl class="footer__hours">{% for d, h in HOURS %}<dt>{{ d }}</dt><dd>{{ h }}</dd>{% endfor %}</dl>
+      <div class="on-dark" style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="msg-btn msg-btn--tg" href="{{ S.telegram }}" target="_blank" rel="noopener"><svg><use href="#i-telegram"/></svg>Telegram</a>
+        <a class="msg-btn msg-btn--viber" href="{{ S.viber }}"><svg><use href="#i-viber"/></svg>Viber</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© Trade Films, {{ YEAR }}. Усі права захищені.</span>
+    <div class="pay" aria-label="Способи оплати та доставки"><span>Нова Пошта</span><span>Visa</span><span>Mastercard</span><span>Apple Pay</span><span>Google Pay</span><span>LiqPay</span></div>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Швидкі дії">
+  <a class="ph" href="tel:{{ S.phone }}"><svg><use href="#i-phone"/></svg>Дзвінок</a>
+  <a class="tg" href="{{ S.telegram }}" target="_blank" rel="noopener"><svg><use href="#i-telegram"/></svg>Telegram</a>
+  <a class="vb" href="{{ S.viber }}"><svg><use href="#i-viber"/></svg>Viber</a>
+  <button class="mbar__main" type="button" data-open="quiz-modal"><svg><use href="#i-chat"/></svg>Підбір</button>
+</nav>
+
+{# ---------- search ---------- #}
+<div class="search-panel" id="search" role="dialog" aria-modal="true" aria-label="Пошук по каталогу" aria-hidden="true">
+  <div class="search-box">
+    <div class="search-box__field"><svg><use href="#i-search"/></svg><input type="search" placeholder="Назва плівки, бренд або артикул…" aria-label="Пошук" autocomplete="off"><button class="icon-btn" type="button" data-close aria-label="Закрити"><svg><use href="#i-close"/></svg></button></div>
+    <div class="search-box__results"><div class="search-box__hint">Пошук серед {{ TOTAL_PRODUCTS }} товарів. Популярне:
+      <div class="chips"><a class="chip" href="{{ R }}katalog/antygravijna-plivka/brawix/">BRAWIX PPF</a><a class="chip" href="{{ R }}katalog/tonuvalna-plivka/atermalna-plivka/">Атермальна</a><a class="chip" href="{{ R }}katalog/tonuvalna-plivka/xpel/">XPEL</a><a class="chip" href="{{ R }}katalog/zahyst-lobovogo/">Захист лобового</a><a class="chip" href="{{ R }}katalog/instrumenty-ta-himiya/">Вигонки</a></div></div></div>
+  </div>
+</div>
+
+{# ---------- mobile menu ---------- #}
+<div class="drawer" id="menu" aria-hidden="true">
+  <div class="drawer__backdrop" data-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Меню">
+    <div class="drawer__head"><a class="logo" href="{{ HOME }}">{{ LOGO }}</a><button class="icon-btn" type="button" data-close aria-label="Закрити меню"><svg><use href="#i-close"/></svg></button></div>
+    <div class="drawer__body">
+      <button class="btn btn--ghost btn--block" type="button" data-search-open style="justify-content:flex-start;text-transform:none;letter-spacing:0;font-family:var(--ff-body);font-weight:600;color:var(--muted)"><svg><use href="#i-search"/></svg>Пошук по каталогу</button>
+      <ul class="mnav" style="margin-top:12px">
+        <li><details><summary>Каталог<svg><use href="#i-down"/></svg></summary>
+          <ul>{% for c in CATS %}<li><a href="{{ R }}{{ c.path }}">{{ c.name }} <small>{{ c.count }}</small></a></li>{% endfor %}<li><a href="{{ R }}katalog/">Весь каталог</a></li></ul>
+        </details></li>
+        <li><a href="{{ R }}specials/" style="color:var(--orange-dark)">Акції</a></li>
+        <li><a href="{{ R }}katalog-lekal/">Каталог лекал</a></li>
+        <li><a href="{{ R }}prajsy/">Прайси</a></li>
+        <li><a href="{{ R }}shkola/">Школа</a></li>
+        <li><a href="{{ R }}pro-nas/">Про нас</a></li>
+        <li><a href="{{ R }}kontakti/">Контакти</a></li>
+      </ul>
+      <div class="drawer-contacts">
+        <a class="msg-btn msg-btn--phone" href="tel:{{ S.phone }}"><svg><use href="#i-phone"/></svg>{{ S.phone_label }}</a>
+        <a class="msg-btn msg-btn--tg" href="{{ S.telegram }}" target="_blank" rel="noopener"><svg><use href="#i-telegram"/></svg>Написати в Telegram</a>
+        <a class="msg-btn msg-btn--viber" href="{{ S.viber }}"><svg><use href="#i-viber"/></svg>Написати у Viber</a>
+      </div>
+      <p class="small muted" style="margin-top:18px">{% for d, h in HOURS %}{{ d }}: {{ h }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    </div>
+    <div class="drawer__foot"><button class="btn btn--primary btn--block" type="button" data-open="lead-modal" data-topic="Консультація">Отримати консультацію</button></div>
+  </div>
+</div>
+
+{# ---------- cart ---------- #}
+<div class="drawer" id="cart" aria-hidden="true">
+  <div class="drawer__backdrop" data-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="drawer__head"><h2 id="cart-title">Кошик</h2><button class="icon-btn" type="button" data-close aria-label="Закрити кошик"><svg><use href="#i-close"/></svg></button></div>
+    <div class="drawer__body">
+      <div class="cart-steps"><span class="is-active"><i>1</i>Товари</span><span><i>2</i>Контакти</span></div>
+      <div id="cart-step-1"><div id="cart-items"></div></div>
+      <div id="cart-step-2" hidden data-form-box>
+        <form data-lead="Замовлення з кошика" data-cart novalidate data-success-title="Замовлення прийнято!" data-success-text="Менеджер зв’яжеться з вами, підтвердить наявність, вартість у гривні та доставку. У робочий час — протягом години.">
+          <div class="form-grid">
+            {{ m.field('name', "Ім'я", required=True, autocomplete='name') }}
+            {{ m.field('phone', 'Телефон', type='tel', required=True, autocomplete='tel', placeholder='+380 (__) ___-__-__') }}
+            <div class="field full"><label for="c-city">Місто</label><input class="input" id="c-city" name="city" data-label="Місто" autocomplete="address-level2"></div>
+            <div class="field full"><span class="label">Доставка</span>
+              <div class="radio-cards">
+                <label class="radio-card"><input type="radio" name="delivery" value="Нова Пошта" data-label="Доставка" checked><span><svg><use href="#i-truck"/></svg>Нова Пошта</span></label>
+                <label class="radio-card"><input type="radio" name="delivery" value="Самовивіз з офісу" data-label="Доставка"><span><svg><use href="#i-pin"/></svg>Самовивіз</span></label>
+                <label class="radio-card"><input type="radio" name="delivery" value="Кур'єр (Київ, Дніпро, Одеса, Тернопіль)" data-label="Доставка"><span><svg><use href="#i-box"/></svg>Кур'єр по місту</span></label>
+              </div>
+            </div>
+            <div class="field full"><label for="c-pay">Оплата</label>
+              <select class="select" id="c-pay" name="payment" data-label="Оплата"><option>Оплата при отриманні (накладений платіж НП)</option><option>На розрахунковий рахунок</option><option>На розрахунковий рахунок з ПДВ</option><option>Готівкою</option><option>Онлайн</option></select></div>
+            <div class="field full"><label for="c-msg">Коментар</label><textarea class="textarea" id="c-msg" name="message" rows="2" placeholder="Потрібна різка, тип рулону, реквізити тощо"></textarea></div>
+          </div>
+          <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+          <button class="btn btn--primary btn--block btn--lg" type="submit" style="margin-top:20px">Підтвердити замовлення</button>
+          <p class="form-note" style="margin-top:10px">Оплата — після підтвердження менеджером. Натискаючи кнопку, ви погоджуєтесь з <a href="{{ R }}polityka-konfidencijnosti/">політикою конфіденційності</a>.</p>
+          <button class="link-arrow" type="button" data-cart-step="1" style="margin-top:14px"><svg style="transform:rotate(180deg)"><use href="#i-arrow"/></svg>Назад до товарів</button>
+        </form>
+      </div>
+    </div>
+    <div class="drawer__foot" id="cart-foot" hidden>
+      <div class="cart-total"><span class="muted">Разом:</span><b id="cart-total">—</b></div>
+      <p class="form-note" style="margin-bottom:12px">Ціни в USD. Остаточну суму та наявність підтвердить менеджер.</p>
+      <button class="btn btn--primary btn--block btn--lg" type="button" data-cart-step="2">Оформити замовлення</button>
+    </div>
+  </div>
+</div>
+
+{# ---------- lead modal ---------- #}
+<div class="modal" id="lead-modal" aria-hidden="true">
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="lead-modal-title">
+    <button class="icon-btn modal__close" type="button" data-close aria-label="Закрити"><svg><use href="#i-close"/></svg></button>
+    <div data-form-box>
+      <h2 id="lead-modal-title" data-modal-title>Отримайте консультацію</h2>
+      <p class="modal__sub">Розповімо про товари й актуальні акції, розрахуємо вартість і підготуємо індивідуальну пропозицію. Відповідаємо протягом години.</p>
+      {{ m.lead_form('Заявка з сайту', 'lm', topic=True, message=True, cta='Надіслати заявку', R=R) }}
+    </div>
+  </div>
+</div>
+
+{# ---------- quiz modal ---------- #}
+<div class="modal" id="quiz-modal" aria-hidden="true">
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="quiz-title">
+    <button class="icon-btn modal__close" type="button" data-close aria-label="Закрити"><svg><use href="#i-close"/></svg></button>
+    <div data-form-box>
+      <h2 id="quiz-title">Підбір плівки за 3 кроки</h2>
+      <p class="modal__sub">Дайте відповідь на два питання — менеджер підбере плівку та надішле пропозицію.</p>
+      <form data-lead="Підбір плівки (квіз)" data-quiz novalidate>
+        <div class="quiz__progress"><i></i></div>
+        <div class="quiz__step">
+          <p class="quiz__q">1. Що потрібно захистити або затонувати?</p>
+          <div class="radio-cards">
+            {% for v, ic in [('Кузов (антигравійна PPF)','i-car'),('Скло авто (тонування)','i-window'),('Атермальна плівка','i-sun'),('Лобове скло','i-windshield'),('Фари','i-headlight'),('Вікна / фасад (архітектурна)','i-building'),('Інструменти та хімія','i-tools'),('Ще не визначився','i-info')] %}
+            <label class="radio-card"><input type="radio" name="need" value="{{ v }}" data-label="Що потрібно"><span><svg><use href="#{{ ic }}"/></svg>{{ v }}</span></label>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="quiz__step">
+          <p class="quiz__q">2. Для кого плівка?</p>
+          <div class="radio-cards">
+            <label class="radio-card"><input type="radio" name="who" value="Студія / інсталятор (опт)" data-label="Клієнт"><span><svg><use href="#i-users"/></svg>Для студії або інсталятора</span></label>
+            <label class="radio-card"><input type="radio" name="who" value="Власне авто / об'єкт" data-label="Клієнт"><span><svg><use href="#i-car"/></svg>Для власного авто або об’єкта</span></label>
+            <label class="radio-card"><input type="radio" name="who" value="Хочу навчитися поклейці" data-label="Клієнт"><span><svg><use href="#i-grad"/></svg>Хочу навчитися поклейці</span></label>
+          </div>
+          <div class="quiz__nav"><button class="btn btn--ghost btn--sm" type="button" data-quiz-prev>Назад</button></div>
+        </div>
+        <div class="quiz__step">
+          <p class="quiz__q">3. Куди надіслати підбірку?</p>
+          <div class="form-grid">
+            {{ m.field('name', "Ім'я", required=True, id='qz-name', autocomplete='name') }}
+            {{ m.field('phone', 'Телефон', type='tel', required=True, id='qz-phone', autocomplete='tel', placeholder='+380 (__) ___-__-__') }}
+            <div class="field full"><span class="label">Зручний спосіб зв’язку</span>
+              <div class="checks">{% for v in ['Дзвінок','Telegram','Viber'] %}<label class="check-chip"><input type="radio" name="channel" value="{{ v }}" data-label="Зв'язок" {% if loop.first %}checked{% endif %}><span>{{ v }}</span></label>{% endfor %}</div></div>
+          </div>
+          <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+          <button class="btn btn--primary btn--block btn--lg" type="submit" style="margin-top:20px">Отримати підбірку</button>
+          <div class="quiz__nav"><button class="btn btn--ghost btn--sm" type="button" data-quiz-prev>Назад</button><span class="form-note">Відповідаємо протягом години в робочий час</span></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="{{ R }}assets/js/main.js?v={{ V }}" defer></script>
+</body>
+</html>

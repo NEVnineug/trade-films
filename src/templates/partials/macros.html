@@ -1,0 +1,86 @@
+{% macro field(name, label, type='text', required=False, id=None, autocomplete=None, placeholder='', full=False, datalabel=None) -%}
+{% set fid = id or ('f-' ~ name ~ '-' ~ range(10000)|random) %}
+<div class="field{% if full %} full{% endif %}">
+  <label for="{{ fid }}">{{ label }}{% if required %} <span class="req">*</span>{% endif %}</label>
+  <input class="input" id="{{ fid }}" name="{{ name }}" type="{{ type }}" {% if required %}required{% endif %} {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %} {% if placeholder %}placeholder="{{ placeholder }}"{% endif %} {% if type=='tel' %}inputmode="tel"{% endif %} {% if datalabel %}data-label="{{ datalabel }}"{% endif %}>
+  <span class="field__error">{% if type=='tel' %}Вкажіть коректний номер телефону{% else %}Заповніть це поле{% endif %}</span>
+</div>
+{%- endmacro %}
+
+{% macro lead_form(type, pfx, topic=False, message=False, cta='Надіслати', R='', product='', extra='', sel='') -%}
+<form data-lead="{{ type }}" novalidate>
+  <div class="form-grid">
+    {{ field('name', "Ім'я", required=True, id=pfx ~ '-name', autocomplete='name') }}
+    {{ field('phone', 'Телефон', type='tel', required=True, id=pfx ~ '-phone', autocomplete='tel', placeholder='+380 (__) ___-__-__') }}
+    {% if topic %}
+    <div class="field full"><label for="{{ pfx }}-topic">Тема звернення</label>
+      <select class="select" id="{{ pfx }}-topic" name="topic" data-label="Тема">
+        {% for t in ['Консультація','Підбір плівки','Запит ціни','Оптова співпраця','Замовлення лекал','Навчання в школі','Інше'] %}<option{% if t == sel %} selected{% endif %}>{{ t }}</option>{% endfor %}
+      </select></div>
+    {% endif %}
+    <input type="hidden" name="product" data-label="Товар" value="{{ product }}">
+    {{ extra }}
+    {% if message %}<div class="field full"><label for="{{ pfx }}-msg">Ваше питання</label><textarea class="textarea" id="{{ pfx }}-msg" name="message" rows="3" placeholder="Наприклад: потрібна PPF на капот і бампер, авто — BMW X5"></textarea></div>{% endif %}
+  </div>
+  <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+  <button class="btn btn--primary btn--block btn--lg" type="submit" style="margin-top:20px">{{ cta }}</button>
+  <p class="form-note" style="margin-top:12px">Натискаючи кнопку, ви погоджуєтесь з <a href="{{ R }}polityka-konfidencijnosti/">політикою конфіденційності</a>.</p>
+</form>
+{%- endmacro %}
+
+{% macro price(p, big=False) -%}
+{% set u = p.units[0] %}
+{% if p.sale %}
+<div class="price price--sale"><span class="price__old">{{ p.old|money(p.cur) }}</span><span class="price__main">{{ u.price|money(p.cur) }}</span>{% if u.label %}<span class="price__unit"> {{ u.label }}</span>{% endif %}</div>
+{% elif u.price %}
+<div class="price"><span class="price__main">{{ u.price|money(p.cur) }}</span>{% if u.u == 'm' %}<span class="price__unit">/ м.п.</span>{% elif u.label %}<span class="price__unit"> {{ u.label }}</span>{% endif %}
+{% if p.units|length > 1 %}<span class="price__sub">{{ p.units[1].price|money(p.cur) }} за рулон{% if p.roll_len %} {{ p.roll_len }} м{% endif %}</span>{% endif %}</div>
+{% else %}
+<div class="price"><span class="price__ask">Ціна за запитом</span></div>
+{% endif %}
+{%- endmacro %}
+
+{% macro pcard(p, R, lazy=True, hide=False) -%}
+<article class="pcard"{% if hide %} hidden{% endif %} data-f="{{ p.facet_attr }}" data-price="{{ p.sort_price }}">
+  <div class="pcard__media">
+    <img src="{{ p.thumb }}" alt="{{ p.name }}" width="300" height="300" {% if lazy %}loading="lazy"{% endif %} decoding="async">
+    {% if p.sale %}<div class="pcard__badges"><span class="badge badge--sale">−{{ p.discount }}%</span></div>{% endif %}
+  </div>
+  <div class="pcard__body">
+    <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+      <span class="pcard__brand">{{ p.brand_main or 'Trade Films' }}</span>
+      {% if p.stock %}<span class="stock">В наявності</span>{% else %}<span class="stock stock--out">Під замовлення</span>{% endif %}
+    </div>
+    <h3 class="pcard__title"><a href="{{ R }}{{ p.url }}">{{ p.name }}</a></h3>
+    {% if p.chips %}<div class="pcard__specs">{% for ch in p.chips %}<span>{{ ch }}</span>{% endfor %}</div>{% endif %}
+    <div class="pcard__foot">
+      {{ price(p) }}
+      {% if p.units[0].price %}
+      <button class="pcard__add" type="button" data-add="{{ p.add }}" aria-label="Додати в кошик"><svg><use href="#i-cart-plus"/></svg></button>
+      {% else %}
+      <button class="pcard__add" type="button" data-open="lead-modal" data-topic="Запит ціни" data-title="Запит ціни" data-product="{{ p.name }}" aria-label="Запитати ціну"><svg><use href="#i-chat"/></svg></button>
+      {% endif %}
+    </div>
+  </div>
+</article>
+{%- endmacro %}
+
+{% macro crumbs_nav(items, R, light=False) -%}
+<nav aria-label="Хлібні крихти"><ol class="crumbs{% if light %} crumbs--light{% endif %}">
+{% for c in items %}<li>{% if not loop.last %}<a href="{{ R }}{{ c.url }}">{{ c.name }}</a>{% else %}<span aria-current="page">{{ c.name|truncate(60) }}</span>{% endif %}</li>{% endfor %}
+</ol></nav>
+{%- endmacro %}
+
+{% macro page_head(crumbs, h1, lead='', R='', img=None, meta=None) -%}
+<section class="page-head{% if img %} page-head--img{% endif %}">
+  {% if img %}<div class="page-head__bg"><img src="{{ R }}assets/img/{{ img }}" alt="" width="1200" height="600" fetchpriority="high"></div>{% endif %}
+  <div class="container page-head__inner">
+    {{ crumbs_nav(crumbs, R) }}
+    <h1 class="h1">{{ h1 }}</h1>
+    {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+    {% if caller is defined %}{{ caller() }}{% endif %}
+  </div>
+</section>
+{%- endmacro %}
+
+{% macro arrow() %}<svg aria-hidden="true"><use href="#i-arrow"/></svg>{% endmacro %}

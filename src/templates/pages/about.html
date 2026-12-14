@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block main %}
+{% call m.page_head(crumbs, 'Про Trade Films', 'Реалізуємо тонувальні та антигравійні плівки в Україні. Наші клієнти — кращі інсталятори автоплівок, з якими за роки роботи ми побудували не лише ділові, а й дружні стосунки.', R, img='about/about-us-7.webp') %}
+<div class="page-head__meta"><span><svg><use href="#i-users"/></svg>40 професіоналів у команді</span><span><svg><use href="#i-award"/></svg>Офіційний дистриб’ютор BRAWIX і XPEL</span><span><svg><use href="#i-globe"/></svg>Україна та Європа</span></div>
+{% endcall %}
+
+<section class="section">
+  <div class="container intro">
+    <div>
+      <span class="eyebrow">Чим ми займаємося</span>
+      <h2 class="h2" style="margin:14px 0 22px">Ми знаємо про плівки все і навіть більше</h2>
+      <div class="prose">
+        <p>Trade Films — команда з 40 професіоналів своєї справи. Ми постачаємо тонувальні, антигравійні, атермальні та архітектурні плівки, а також інструмент для їх поклейки.</p>
+        <p>Працюємо безпосередньо з заводами‑виробниками, тому реалізуємо тільки оригінальну і перевірену продукцію. Для наших партнерів ми надаємо найкращі та найкомфортніші умови співпраці.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><button class="btn btn--primary" type="button" data-open="lead-modal" data-topic="Оптова співпраця" data-title="Оптова співпраця">Стати партнером</button><a class="btn btn--ghost" href="{{ R }}katalog/">Перейти в каталог</a></div>
+    </div>
+    <div class="intro__media">
+      <img src="{{ R }}assets/img/about/about-us-2.webp" alt="Шоурум Trade Films із плівками BRAWIX" width="800" height="1000" loading="lazy">
+      <div class="intro__badge"><strong>3 → 40</strong><span>людей у команді з 2017 року</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--bg" aria-labelledby="ab-why">
+  <div class="container">
+    <div class="section-head"><div class="section-head__title"><span class="eyebrow">Чому саме ми</span><h2 class="h2" id="ab-why" style="margin-top:14px">Шість причин працювати з нами</h2></div></div>
+    <div class="perks">
+      {% set icons = ['i-shield','i-award','i-check-circle','i-pin','i-chat','i-layers'] %}
+      {% for t, d in reasons %}<div class="perk reveal" style="--d:{{ (loop.index0 % 3) * 0.06 }}s"><span class="perk__ic"><svg><use href="#{{ icons[loop.index0] }}"/></svg></span><h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark" id="history" aria-labelledby="hist-title">
+  <div class="container">
+    <div class="section-head"><div class="section-head__title"><span class="eyebrow">Наша історія</span><h2 class="h2" id="hist-title" style="margin-top:14px">Від трьох людей до мультибрендового постачальника</h2></div></div>
+    <div class="timeline">
+      {% for y in years %}
+      <article class="tl reveal">
+        <div class="tl__year">{{ y.y }}<small>{{ y.tag }}</small></div>
+        <div><h3>{{ y.title }}</h3><p>{{ y.text }}</p><a class="link-arrow" style="color:var(--white);margin-top:14px" href="{{ R }}{{ y.y }}/">Детальніше про {{ y.y }} {{ m.arrow() }}</a></div>
+        {% if y.img %}<a class="tl__media" href="{{ R }}{{ y.y }}/" tabindex="-1" aria-hidden="true"><img src="{{ R }}assets/img/{{ y.img }}" alt="" loading="lazy"></a>{% else %}<div></div>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="ab-off">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__title"><span class="eyebrow">Команда і спільнота</span><h2 class="h2" id="ab-off" style="margin-top:14px">Конференції, виставки, семінари</h2></div>
+      <a class="link-arrow" href="{{ R }}kontakti/">Офіси та контакти {{ m.arrow() }}</a>
+    </div>
+    <div class="mosaic reveal">
+      {% for img in ['about/xpel-9.webp','about/xpel-1.webp','about/about-us-8.webp','about/xpel-2.webp','about/about-us-9.webp','about/xpel-7.webp'] %}<figure><img src="{{ R }}assets/img/{{ img }}" alt="Подія Trade Films" loading="lazy" width="600" height="400"></figure>{% endfor %}
+    </div>
+  </div>
+</section>
+{% include 'partials/lead_section.html' %}
+{% endblock %}

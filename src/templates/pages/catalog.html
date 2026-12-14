@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block main %}
+{% call m.page_head(crumbs, 'Каталог плівок', 'Захист кузова, скла й фар, тонування авто та будівель, інструмент для поклейки — ' ~ TOTAL_PRODUCTS ~ ' позицій від BRAWIX, XPEL, VAVILON і SunFlex.', R) %}
+<div class="page-head__meta"><span><svg><use href="#i-truck"/></svg>Відправка в день замовлення</span><span><svg><use href="#i-shield"/></svg>Оригінальна продукція з сертифікатами</span><span><svg><use href="#i-globe"/></svg>Доставка по Україні та Європі</span></div>
+{% endcall %}
+<section class="section">
+  <div class="container">
+    <div class="cat-list">
+      {% for c in cats %}
+      <a class="cat-card reveal" href="{{ R }}{{ c.path }}" style="--d:{{ (loop.index0 % 3) * 0.06 }}s">
+        <div class="cat-card__img"><img src="{{ R }}assets/img/{{ c.img }}" alt="" width="600" height="400" loading="{{ 'eager' if loop.index <= 3 else 'lazy' }}"></div>
+        <div class="cat-card__body">
+          <h2>{{ c.name }}</h2>
+          <p>{{ c.intro }}</p>
+          <div class="cat-card__meta"><span><b>{{ c.count }}</b> позицій</span>{% if c.from_price %}<span>від <b>{{ c.from_price }}</b></span>{% endif %}</div>
+        </div>
+      </a>
+      {% endfor %}
+      <a class="cat-card reveal" href="{{ R }}katalog-lekal/">
+        <div class="cat-card__img"><img src="{{ R }}assets/img/cat/glc.webp" alt="" width="600" height="400" loading="lazy"></div>
+        <div class="cat-card__body">
+          <h2>Каталог лекал</h2>
+          <p>Викрійки для оклейки кузова та інтер’єру авто плівкою. Оберіть марку і модель — менеджер підтвердить наявність і вартість.</p>
+          <div class="cat-card__meta"><span>Підбір за маркою та моделлю</span><span class="text-teal"><b style="color:inherit">Обрати авто →</b></span></div>
+        </div>
+      </a>
+      <a class="cat-card reveal" href="{{ R }}specials/">
+        <div class="cat-card__img"><img src="{{ R }}assets/img/cat/gwagon.webp" alt="" width="600" height="400" loading="lazy"></div>
+        <div class="cat-card__body">
+          <h2>Акції та розпродаж</h2>
+          <p>Антигравійні, тонувальні, архітектурні плівки та захист лобового скла зі знижкою.</p>
+          <div class="cat-card__meta"><span>Знижки до <b>−70%</b></span><span class="text-teal"><b style="color:inherit">Дивитись →</b></span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+<section class="section section--tight section--bg">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div>
+        <span class="eyebrow" style="color:var(--orange)">Не знаєте, що обрати?</span>
+        <h2 class="h2" style="margin-top:14px">Підберемо плівку під ваше завдання</h2>
+        <p>Розкажіть, що потрібно захистити або затонувати — менеджер порівняє серії, розрахує вартість і підготує пропозицію.</p>
+      </div>
+      <div class="cta-band__actions">
+        <button class="btn btn--primary btn--lg" type="button" data-open="quiz-modal">Підібрати плівку {{ m.arrow() }}</button>
+        <div class="row on-dark">
+          <a class="msg-btn msg-btn--tg" href="{{ S.telegram }}" target="_blank" rel="noopener"><svg><use href="#i-telegram"/></svg>Telegram</a>
+          <a class="msg-btn msg-btn--viber" href="{{ S.viber }}"><svg><use href="#i-viber"/></svg>Viber</a>
+          <a class="msg-btn msg-btn--phone" href="tel:{{ S.phone }}"><svg><use href="#i-phone"/></svg>{{ S.phone_label }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

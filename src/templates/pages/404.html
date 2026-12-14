@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block main %}
+<section class="section nf">
+  <div class="container nf__inner">
+    <div class="nf__code" aria-hidden="true">404</div>
+    <h1 class="h1">Сторінку не знайдено</h1>
+    <p class="lead">Можливо, сторінку перенесли або адресу введено з помилкою. Скористайтеся пошуком або перейдіть у каталог.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:28px">
+      <a class="btn btn--primary btn--lg" href="{{ R }}katalog/">Перейти в каталог</a>
+      <button class="btn btn--ghost btn--lg" type="button" data-open="search"><svg><use href="#i-search"/></svg>Пошук</button>
+    </div>
+    <div class="nf__links">{% for c in CATS %}<a href="{{ R }}{{ c.path }}">{{ c.name }}</a>{% endfor %}</div>
+  </div>
+</section>
+{% endblock %}

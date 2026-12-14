@@ -1,0 +1,603 @@
+{
+"sizes": {
+"ui/hero-1920.webp": [
+1920,
+1080
+],
+"ui/hero-1280.webp": [
+1280,
+720
+],
+"ui/hero-800.webp": [
+800,
+450
+],
+"ui/hero-m.webp": [
+900,
+1097
+],
+"cat/ppf.webp": [
+660,
+510
+],
+"cat/tint.webp": [
+800,
+800
+],
+"cat/atermal.webp": [
+800,
+800
+],
+"cat/windshield.webp": [
+800,
+800
+],
+"cat/headlights.webp": [
+660,
+510
+],
+"cat/arch.webp": [
+800,
+800
+],
+"cat/tools.webp": [
+700,
+700
+],
+"cat/promo.webp": [
+800,
+800
+],
+"cat/certs.webp": [
+900,
+650
+],
+"cat/color.webp": [
+900,
+501
+],
+"cat/gwagon.webp": [
+700,
+440
+],
+"cat/porsche.webp": [
+900,
+600
+],
+"cat/glc.webp": [
+900,
+600
+],
+"about/about-us-2.webp": [
+1200,
+1600
+],
+"about/about-us-6.webp": [
+1116,
+747
+],
+"about/about-us-7.webp": [
+750,
+750
+],
+"about/about-us-8.webp": [
+1200,
+703
+],
+"about/about-us-9.webp": [
+1000,
+750
+],
+"about/xpel-1.webp": [
+1143,
+643
+],
+"about/xpel-2.webp": [
+969,
+645
+],
+"about/xpel-3.webp": [
+963,
+642
+],
+"about/xpel-4.webp": [
+1200,
+675
+],
+"about/xpel-5.webp": [
+897,
+772
+],
+"about/xpel-6.webp": [
+886,
+1575
+],
+"about/xpel-7.webp": [
+1170,
+658
+],
+"about/xpel-8.webp": [
+1002,
+564
+],
+"about/xpel-9.webp": [
+1200,
+675
+],
+"about/xpel-10.webp": [
+1200,
+800
+],
+"school/profesional-school.webp": [
+661,
+508
+],
+"school/slider-school-1.webp": [
+660,
+510
+],
+"school/slider-school-2.webp": [
+660,
+510
+],
+"school/slider-school-3.webp": [
+660,
+510
+],
+"school/slider-school-4.webp": [
+660,
+510
+],
+"school/slider-school-5.webp": [
+660,
+510
+],
+"school/school_2.webp": [
+700,
+700
+],
+"school/school_3.webp": [
+255,
+255
+],
+"school/school_4.webp": [
+255,
+255
+],
+"school/img-sertification.webp": [
+1000,
+722
+],
+"school/mercedes.webp": [
+1100,
+738
+],
+"brands/price-logo-brawix": [
+178,
+72
+],
+"brands/price-logo-vavilon": [
+493,
+145
+],
+"brands/price-logo-xpel": [
+174,
+50
+],
+"brands/price-logo-sunflex": [
+168,
+52
+],
+"brands/price-logo-vinyl": [
+137,
+160
+],
+"brands/price-logo-instrument": [
+93,
+59
+]
+},
+"years": {
+"2017": [
+{
+"src": "years/2017-about-us-6.webp",
+"w": 1100,
+"h": 736
+}
+],
+"2019": [
+{
+"src": "years/2019-about-us-7.webp",
+"w": 750,
+"h": 750
+},
+{
+"src": "years/2019-about-us-8.webp",
+"w": 1100,
+"h": 644
+},
+{
+"src": "years/2019-about-us-9.webp",
+"w": 1000,
+"h": 750
+}
+],
+"2020": [
+{
+"src": "years/2020-about-us-10.webp",
+"w": 700,
+"h": 440
+},
+{
+"src": "years/2020-about-us-11.webp",
+"w": 1050,
+"h": 700
+},
+{
+"src": "years/2020-about-us-12.webp",
+"w": 1050,
+"h": 700
+}
+],
+"2021": [
+{
+"src": "years/2021-xpel-1.webp",
+"w": 1100,
+"h": 618
+},
+{
+"src": "years/2021-xpel-2.webp",
+"w": 969,
+"h": 645
+},
+{
+"src": "years/2021-xpel-3.webp",
+"w": 963,
+"h": 642
+},
+{
+"src": "years/2021-xpel-4.webp",
+"w": 1100,
+"h": 619
+},
+{
+"src": "years/2021-xpel-5.webp",
+"w": 897,
+"h": 772
+},
+{
+"src": "years/2021-xpel-8.webp",
+"w": 1002,
+"h": 564
+},
+{
+"src": "years/2021-xpel-7.webp",
+"w": 1100,
+"h": 618
+},
+{
+"src": "years/2021-xpel-6.webp",
+"w": 886,
+"h": 1575
+},
+{
+"src": "years/2021-xpel-9.webp",
+"w": 1100,
+"h": 619
+},
+{
+"src": "years/2021-xpel-10.webp",
+"w": 1100,
+"h": 733
+}
+],
+"2022": [
+{
+"src": "years/2022-2023_1.webp",
+"w": 1100,
+"h": 1465
+}
+],
+"2023": [
+{
+"src": "years/2023-2023_2.webp",
+"w": 1100,
+"h": 1466
+},
+{
+"src": "years/2023-2023_3.webp",
+"w": 1100,
+"h": 1466
+},
+{
+"src": "years/2023-2023_5.webp",
+"w": 1100,
+"h": 825
+},
+{
+"src": "years/2023-1.webp",
+"w": 1100,
+"h": 1622
+},
+{
+"src": "years/2023-3.webp",
+"w": 1100,
+"h": 1955
+},
+{
+"src": "years/2023-5.webp",
+"w": 1100,
+"h": 1466
+},
+{
+"src": "years/2023-6.webp",
+"w": 1100,
+"h": 1955
+},
+{
+"src": "years/2023-8.webp",
+"w": 1100,
+"h": 1466
+},
+{
+"src": "years/2023-10.webp",
+"w": 1100,
+"h": 1955
+},
+{
+"src": "years/2023-11.webp",
+"w": 1100,
+"h": 1955
+},
+{
+"src": "years/2023-13.webp",
+"w": 1100,
+"h": 1955
+},
+{
+"src": "years/2023-15.webp",
+"w": 1100,
+"h": 1955
+},
+{
+"src": "years/2023-16.webp",
+"w": 1100,
+"h": 1955
+},
+{
+"src": "years/2023-18.webp",
+"w": 1100,
+"h": 1955
+},
+{
+"src": "years/2023-20.webp",
+"w": 1100,
+"h": 1955
+},
+{
+"src": "years/2023-21.webp",
+"w": 1100,
+"h": 1955
+},
+{
+"src": "years/2023-23.webp",
+"w": 1100,
+"h": 1955
+},
+{
+"src": "years/2023-26.webp",
+"w": 1100,
+"h": 1370
+},
+{
+"src": "years/2023-28.webp",
+"w": 1100,
+"h": 1303
+}
+],
+"2024": [
+{
+"src": "years/2024-brawix-in-czech.webp",
+"w": 645,
+"h": 340
+},
+{
+"src": "years/2024-popkorn-cars-show-2024-background.webp",
+"w": 1100,
+"h": 699
+},
+{
+"src": "years/2024-popkorn-slide-2.webp",
+"w": 382,
+"h": 240
+},
+{
+"src": "years/2024-popkorn-slide-3.webp",
+"w": 382,
+"h": 240
+},
+{
+"src": "years/2024-popkorn-slide-4.webp",
+"w": 382,
+"h": 240
+},
+{
+"src": "years/2024-sport-in-ukraine1.webp",
+"w": 308,
+"h": 350
+},
+{
+"src": "years/2024-sport-in-ukraine2.webp",
+"w": 421,
+"h": 350
+},
+{
+"src": "years/2024-sport-in-ukraine3.webp",
+"w": 645,
+"h": 350
+},
+{
+"src": "years/2024-sport-in-ukraine4.webp",
+"w": 533,
+"h": 350
+},
+{
+"src": "years/2024-warshaw-motor-show-2024-1.webp",
+"w": 257,
+"h": 260
+},
+{
+"src": "years/2024-brawix-in-moldova-slide2.webp",
+"w": 1100,
+"h": 699
+},
+{
+"src": "years/2024-brawix-in-moldova-slide3.webp",
+"w": 1100,
+"h": 699
+},
+{
+"src": "years/2024-brawix-in-moldova-slide4.webp",
+"w": 1100,
+"h": 699
+},
+{
+"src": "years/2024-brawix-in-moldova-slide5.webp",
+"w": 1100,
+"h": 699
+},
+{
+"src": "years/2024-brawix-in-moldova-slide6.webp",
+"w": 1100,
+"h": 699
+},
+{
+"src": "years/2024-brawix-in-moldova-slide8.webp",
+"w": 1100,
+"h": 699
+},
+{
+"src": "years/2024-brawix-in-moldova-slide1.webp",
+"w": 1100,
+"h": 699
+},
+{
+"src": "years/2024-brawix-in-moldova-slide10.webp",
+"w": 1100,
+"h": 699
+},
+{
+"src": "years/2024-brawix-in-moldova-slide11.webp",
+"w": 1100,
+"h": 699
+},
+{
+"src": "years/2024-brawix-in-moldova-slide9.webp",
+"w": 1100,
+"h": 699
+}
+],
+"2025": [
+{
+"src": "years/2025-vavilon-2025-2.webp",
+"w": 720,
+"h": 1280
+},
+{
+"src": "years/2025-brawix-warsaw-2025-3.webp",
+"w": 311,
+"h": 529
+},
+{
+"src": "years/2025-brawix-warsaw-2025-10.webp",
+"w": 311,
+"h": 529
+},
+{
+"src": "years/2025-brawix-warsaw-2025-17.webp",
+"w": 311,
+"h": 529
+},
+{
+"src": "years/2025-brawix-in-ivano-frankivsk-5.webp",
+"w": 1100,
+"h": 699
+},
+{
+"src": "years/2025-brawix-in-ivano-frankivsk-11.webp",
+"w": 1100,
+"h": 699
+},
+{
+"src": "years/2025-brawix-in-ivano-frankivsk-18.webp",
+"w": 1100,
+"h": 699
+},
+{
+"src": "years/2025-brawix-in-ivano-frankivsk-25.webp",
+"w": 1100,
+"h": 699
+},
+{
+"src": "years/2025-brawix-kyiv-car-fest-2025-4.webp",
+"w": 420,
+"h": 587
+},
+{
+"src": "years/2025-brawix-kultura-1-mini.webp",
+"w": 420,
+"h": 586
+},
+{
+"src": "years/2025-brawix-kultura-8-mini.webp",
+"w": 420,
+"h": 586
+},
+{
+"src": "years/2025-lutsk-seminar-mini-3.webp",
+"w": 420,
+"h": 714
+},
+{
+"src": "years/2025-lutsk-seminar-4.webp",
+"w": 1100,
+"h": 613
+},
+{
+"src": "years/2025-lutsk-seminar-10.webp",
+"w": 1100,
+"h": 613
+},
+{
+"src": "years/2025-lutsk-seminar-17.webp",
+"w": 1100,
+"h": 613
+},
+{
+"src": "years/2025-brawix-vinnitsia-2025-6.webp",
+"w": 1100,
+"h": 613
+},
+{
+"src": "years/2025-brawix-vinnitsia-mini-7.webp",
+"w": 420,
+"h": 714
+},
+{
+"src": "years/2025-brawix-vinnitsia-mini-13.webp",
+"w": 420,
+"h": 714
+},
+{
+"src": "years/2025-brawix-vinnitsia-mini-20.webp",
+"w": 420,
+"h": 714
+},
+{
+"src": "years/2025-brawix-vinnitsia-mini-27.webp",
+"w": 420,
+"h": 714
+}
+]
+}
+}

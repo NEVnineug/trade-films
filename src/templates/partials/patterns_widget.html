@@ -1,0 +1,21 @@
+<div class="pw reveal" data-patterns data-form-box>
+  <div class="pw__head"><h3>Підбір лекал</h3><div class="pw__steps" aria-hidden="true"><i></i><i></i><i></i></div></div>
+  <div class="pw__car" aria-hidden="true"><svg viewBox="0 0 260 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 66c-4 0-6-3-6-7v-8c0-4 2-6 6-8l26-8 30-18c6-3 12-5 20-5h58c9 0 16 2 23 7l26 18 30 5c8 1 13 6 13 13v11c0 4-3 7-7 7"/><path d="M76 34h126M108 14l-6 20M160 14l8 20" stroke-dasharray="4 5"/><circle cx="58" cy="66" r="15"/><circle cx="198" cy="66" r="15"/><path d="M73 66h110" /></svg></div>
+  <div class="pw__car-name">Оберіть авто</div>
+  <form data-lead="Замовлення лекал" novalidate>
+    <div class="form-grid">
+      <div class="field"><label for="pw-brand">Марка</label><select class="select" id="pw-brand" name="car_brand" data-label="Марка авто" disabled><option value="">Завантаження…</option></select></div>
+      <div class="field"><label for="pw-model">Модель</label><select class="select" id="pw-model" name="car_model" data-label="Модель" disabled><option value="">Модель</option></select></div>
+      <div class="field"><label for="pw-year">Рік</label><select class="select" id="pw-year" name="car_year" data-label="Рік випуску" disabled><option value="">Рік випуску</option></select></div>
+      <div class="field"><label for="pw-film">Серія плівки</label><select class="select" id="pw-film" name="film" data-label="Плівка"><option value="">Порадьте мені</option><option>BRAWIX</option><option>BRAWIX Color PPF</option><option>XPEL</option><option>VAVILON</option><option>VAVILON Color PPF</option><option>SunFlex</option></select></div>
+      {% if parts is defined %}
+      <div class="field full"><span class="label">Елементи</span><div class="checks">{% for pt in parts %}<label class="check-chip"><input type="checkbox" name="parts" value="{{ pt }}" data-label="Елементи"><span>{{ pt }}</span></label>{% endfor %}</div></div>
+      {% endif %}
+      {{ m.field('name', "Ім'я", required=True, id='pw-name', autocomplete='name') }}
+      {{ m.field('phone', 'Телефон', type='tel', required=True, id='pw-phone', autocomplete='tel', placeholder='+380 (__) ___-__-__') }}
+    </div>
+    <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+    <button class="btn btn--primary btn--block btn--lg" type="submit" style="margin-top:18px">Замовити викрійку</button>
+    <p class="form-note" style="margin-top:10px">Менеджер підтвердить наявність лекал і вартість. <a href="{{ R }}polityka-konfidencijnosti/">Політика конфіденційності</a></p>
+  </form>
+</div>

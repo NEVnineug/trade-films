@@ -1,0 +1,22 @@
+<section class="section section--dark" id="consult" aria-labelledby="lead-title">
+  <div class="container lead-block">
+    <div>
+      <span class="eyebrow">Консультація</span>
+      <h2 class="h2" id="lead-title" style="margin-top:14px">{{ lead_title or 'Потрібна консультація?' }}</h2>
+      <p class="lead" style="margin-top:18px">{{ lead_text or 'Детально розповімо про наші товари, проінформуємо про актуальні акції, розрахуємо вартість і підготуємо індивідуальну пропозицію.' }}</p>
+      <ul class="contact-list">
+        <li><span class="ic"><svg><use href="#i-phone"/></svg></span><div><small>Телефон</small><a href="tel:{{ S.phone }}">{{ S.phone_label }}</a></div></li>
+        <li><span class="ic"><svg><use href="#i-clock"/></svg></span><div><small>Графік роботи</small><b>Пн–Пт 9–18 · Сб 10–14</b></div></li>
+      </ul>
+      <div class="on-dark" style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="msg-btn msg-btn--tg" href="{{ S.telegram }}" target="_blank" rel="noopener"><svg><use href="#i-telegram"/></svg>Запитати в Telegram</a>
+        <a class="msg-btn msg-btn--viber" href="{{ S.viber }}"><svg><use href="#i-viber"/></svg>Запитати у Viber</a>
+      </div>
+    </div>
+    <div class="lead-block__card reveal" data-form-box>
+      <h3>Залиште заявку</h3>
+      <p class="lead-block__promise"><svg><use href="#i-check-circle"/></svg>Відповідаємо на питання протягом години</p>
+      {{ m.lead_form(lead_type or 'Консультація', 'ls', topic=True, message=True, cta='Отримати консультацію', R=R, sel=lead_topic or '') }}
+    </div>
+  </div>
+</section>

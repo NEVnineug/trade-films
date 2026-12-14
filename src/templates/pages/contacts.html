@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block main %}
+{% call m.page_head(crumbs, 'Контакти', 'Зателефонуйте, напишіть у месенджер або приїжджайте в найближчий офіс — 11 офісів і представництв в Україні та 4 офіси в Європі.', R) %}
+<div class="contact-quick">
+  <a href="tel:{{ S.phone }}"><svg><use href="#i-phone"/></svg><span><small>Телефон</small>{{ S.phone_label }}</span></a>
+  <a href="{{ S.telegram }}" target="_blank" rel="noopener"><svg><use href="#i-telegram"/></svg><span><small>Telegram</small>@trade_films</span></a>
+  <a href="{{ S.viber }}"><svg><use href="#i-viber"/></svg><span><small>Viber</small>Написати</span></a>
+  <a href="mailto:{{ S.email }}"><svg><use href="#i-mail"/></svg><span><small>Email</small>{{ S.email }}</span></a>
+</div>
+{% endcall %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__title"><span class="eyebrow">Офіси та представництва</span><h2 class="h2" style="margin-top:14px">Оберіть найближчий офіс</h2></div>
+      <div class="tabs" role="tablist" data-tabs="c-offices">
+        <button class="tab" role="tab" aria-selected="true" data-filter="all">Усі · 15</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="ua">Україна · 11</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="eu">Європа · 4</button>
+      </div>
+    </div>
+    {% set tabs_default = 'all' %}
+    <div class="offices" id="c-offices">{% for o in OFFICES %}{% include 'partials/office.html' %}{% endfor %}</div>
+  </div>
+</section>
+<section class="section section--tight section--bg">
+  <div class="container hours-band">
+    <div><span class="eyebrow">Графік роботи</span><h2 class="h3" style="margin-top:10px">Працюємо щодня, крім неділі</h2></div>
+    <dl class="hours-list">{% for d, t in HOURS %}<div><dt>{{ d }}</dt><dd>{{ t }}</dd></div>{% endfor %}</dl>
+    <div class="socials socials--dark">
+      <a href="{{ S.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
+      <a href="{{ S.facebook }}" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a>
+      <a href="{{ S.youtube }}" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-youtube"/></svg></a>
+      <a href="{{ S.tiktok }}" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tiktok"/></svg></a>
+    </div>
+  </div>
+</section>
+{% set lead_title = 'Напишіть нам' %}
+{% include 'partials/lead_section.html' %}
+{% endblock %}

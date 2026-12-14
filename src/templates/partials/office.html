@@ -1,0 +1,10 @@
+<article class="office" data-group="{{ o.group }}" {% if tabs_default is defined and tabs_default != 'all' and o.group != tabs_default %}hidden{% endif %}>
+  <div class="office__city"><h3>{{ o.city }}</h3><span class="office__type{% if o.type != 'Офіс' %} office__type--partner{% endif %}">{{ o.type }}</span></div>
+  <address>{{ o.addr }}</address>
+  <div class="office__rows">
+    {% if o.phones %}<div class="office__row"><svg><use href="#i-phone"/></svg><span>{% for ph in o.phones %}<a href="tel:{{ ph.split('(')[0]|replace(' ','') }}">{{ ph }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</span></div>{% endif %}
+    <div class="office__row"><svg><use href="#i-clock"/></svg><span>{{ o.hours }}</span></div>
+    {% if o.ig %}<div class="office__row"><svg><use href="#i-instagram"/></svg><a href="https://instagram.com/{{ o.ig }}/" target="_blank" rel="noopener">@{{ o.ig }}</a></div>{% endif %}
+  </div>
+  <div class="office__foot"><a class="btn btn--ghost btn--sm" href="{{ o.map }}" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Маршрут</a>{% if o.phones %}<a class="btn btn--teal btn--sm" href="tel:{{ o.phones[0].split('(')[0]|replace(' ','') }}"><svg><use href="#i-phone"/></svg>Подзвонити</a>{% endif %}</div>
+</article>

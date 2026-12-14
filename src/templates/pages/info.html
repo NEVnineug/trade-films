@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block main %}
+{{ m.page_head(crumbs, h1, lead, R) }}
+<section class="section">
+  <div class="container info-layout">
+    <article class="prose legal">{{ body }}</article>
+    <aside class="info-aside">
+      <div class="info-aside__card">
+        <h2 class="h4">Залишились питання?</h2>
+        <p class="muted small">Відповідаємо протягом години в робочий час.</p>
+        <a class="msg-btn msg-btn--phone" href="tel:{{ S.phone }}"><svg><use href="#i-phone"/></svg>{{ S.phone_label }}</a>
+        <a class="msg-btn msg-btn--tg" href="{{ S.telegram }}" target="_blank" rel="noopener"><svg><use href="#i-telegram"/></svg>Telegram</a>
+        <a class="msg-btn msg-btn--viber" href="{{ S.viber }}"><svg><use href="#i-viber"/></svg>Viber</a>
+      </div>
+      <nav class="info-aside__nav" aria-label="Інформація">
+        {% for s, t in [('dostavka-ta-oplata','Доставка та оплата'),('povernennya-ta-obmin','Повернення та обмін'),('publichna-oferta','Публічна оферта'),('polityka-konfidencijnosti','Політика конфіденційності')] %}
+        <a href="{{ R }}{{ s }}/" {% if t == h1 %}aria-current="page"{% endif %}>{{ t }}</a>{% endfor %}
+      </nav>
+    </aside>
+  </div>
+</section>
+{% endblock %}

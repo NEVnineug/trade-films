@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block main %}
+{% set bp = brand_page if brand_page is defined else None %}
+{% call m.page_head(crumbs, h1, c.intro, R, img=c.img) %}
+<div class="page-head__meta">
+  <span><svg><use href="#i-box"/></svg><b>{{ shown_count or c.count }}</b>&nbsp;позицій</span>
+  {% if c.from_price %}<span><svg><use href="#i-tag"/></svg>від {{ c.from_price }}</span>{% endif %}
+  <span><svg><use href="#i-truck"/></svg>Відправка в день замовлення</span>
+</div>
+{% if c.brands or subs %}
+<div class="subcats">
+  {% if c.brands %}<a href="{{ R }}{{ c.path }}" {% if not bp %}class="is-active" aria-current="page"{% endif %}>Усі бренди <small>{{ c.count }}</small></a>{% endif %}
+  {% for bslug, bname in c.brands %}{% if c.brand_counts.get(bname) %}
+  <a href="{{ R }}{{ c.path }}{{ bslug }}/" {% if bp == bname %}class="is-active" aria-current="page"{% endif %}>{{ bname }} <small>{{ c.brand_counts[bname] }}</small></a>{% endif %}{% endfor %}
+  {% for s in subs %}<a href="{{ R }}{{ s.path }}">{{ s.name }} <small>{{ s.count }}</small></a>{% endfor %}
+</div>
+{% endif %}
+{% endcall %}
+
+<section class="section section--tight">
+  <div class="container catalog{% if not c.facets %} catalog--flat{% endif %}" data-catalog>
+    {% if c.facets %}<aside class="filters" aria-label="Фільтри">
+      <div class="filters__head"><h2>Фільтри</h2><button class="filters__reset" type="button" data-reset>Скинути</button><button class="icon-btn filters-close" type="button" data-filters-close aria-label="Закрити фільтри" style="display:none"><svg><use href="#i-close"/></svg></button></div>
+      {% for key, opts in c.facets.items() %}
+      <details class="fgroup" data-key="{{ FACET_PARAM[key] }}" data-param="{{ FACET_PARAM[key] }}" {% if loop.index <= 4 or (preset and key in preset) %}open{% endif %}>
+        <summary>{{ key|replace(' (мкм)', ', мкм') }}<svg><use href="#i-down"/></svg></summary>
+        <div class="fgroup__opts">
+          {% for v, n in opts %}
+          <label class="fopt" {% if loop.index > 7 %}hidden{% endif %}><input type="checkbox" value="{{ v }}" {% if preset and preset.get(key) == v %}checked{% endif %}><span>{{ v }}</span><small>{{ n }}</small></label>
+          {% endfor %}
+        </div>
+        {% if opts|length > 7 %}<button class="fgroup__more" type="button">Показати ще {{ opts|length - 7 }}</button>{% endif %}
+      </details>
+      {% endfor %}
+      <div class="filters__apply" style="position:sticky;bottom:0;background:var(--white);padding:16px 0"><button class="btn btn--teal btn--block" type="button" data-filters-close>Показати <span data-count-btn>{{ products|length }}</span> товарів</button></div>
+      <div class="note" style="margin-top:24px"><svg><use href="#i-chat"/></svg><div><b>Потрібна порада?</b><br>Підкажемо різницю між серіями і розрахуємо метраж. <button type="button" class="text-teal" style="font-weight:700" data-open="lead-modal" data-topic="Підбір плівки" data-title="Допомога з вибором">Запитати менеджера</button></div></div>
+    </aside>{% endif %}
+    <div>
+      <div class="toolbar">
+        {% if c.facets %}<button class="btn btn--ghost btn--sm filters-btn" type="button" data-filters-open><svg><use href="#i-filter"/></svg>Фільтри</button>{% endif %}
+        <label class="toolbar__search"><span class="sr-only">Пошук у категорії</span><svg><use href="#i-search"/></svg><input class="input" type="search" placeholder="Пошук у категорії" data-cat-search></label>
+        <label><span class="sr-only">Сортування</span><select class="select" data-sort>
+          <option value="default">За популярністю</option><option value="price-asc">Спершу дешевші</option><option value="price-desc">Спершу дорожчі</option><option value="name">За назвою</option>
+        </select></label>
+        <span class="toolbar__count">Знайдено: <b data-count>{{ products|length }}</b></span>
+      </div>
+      <div class="active-filters" data-active></div>
+      <div class="pgrid{% if c.facets %} pgrid--3{% endif %}">
+        {% set ns = namespace(k=0) %}
+        {% for p in products %}
+          {% set ok = (not preset) or (preset['Виробник'] in p.facets.get('Виробник', [])) %}
+          {% if ok %}{% set ns.k = ns.k + 1 %}{% endif %}
+          {% if ok and ns.k <= 24 %}{{ m.pcard(p, R, lazy=ns.k > 6) }}{% else %}{{ m.pcard(p, R, hide=True) }}{% endif %}
+          {% if ok and ns.k == 8 %}
+          <div class="pcard pcard--cta">
+            <div><span class="eyebrow" style="color:var(--orange)">Консультація</span><h3 style="margin-top:12px">Не впевнені, яку серію обрати?</h3><p>Порівняємо плівки за вашим завданням і бюджетом, розрахуємо потрібний метраж.</p></div>
+            <div style="display:grid;gap:8px"><button class="btn btn--primary btn--block" type="button" data-open="lead-modal" data-topic="Підбір плівки" data-title="Допомога з вибором плівки">Отримати консультацію</button><a class="msg-btn msg-btn--tg" style="justify-content:center" href="{{ S.telegram }}" target="_blank" rel="noopener"><svg><use href="#i-telegram"/></svg>Telegram</a></div>
+          </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <div class="empty-state" data-empty hidden><h3>Нічого не знайдено</h3><p class="muted">Спробуйте змінити фільтри — або напишіть нам, і ми підберемо аналог.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px"><button class="btn btn--ghost btn--sm" type="button" data-reset>Скинути фільтри</button><button class="btn btn--teal btn--sm" type="button" data-open="lead-modal" data-topic="Підбір плівки" data-title="Підбір плівки">Допоможіть підібрати</button></div></div>
+      <div class="load-more" data-more {% if ns.k <= 24 %}hidden{% endif %}><span class="small muted" data-more-label>Показано {{ [24, ns.k]|min }} з {{ ns.k }}</span><div class="load-more__bar"><i style="width:{{ ([24, ns.k]|min) / (ns.k or 1) * 100 }}%"></i></div><button class="btn btn--ghost" type="button">Показати ще</button></div>
+    </div>
+  </div>
+  <div class="filters-backdrop"></div>
+</section>
+
+{% if c.faq %}
+<section class="section section--bg" aria-labelledby="cfaq-title">
+  <div class="container faq">
+    <div>
+      <span class="eyebrow">FAQ</span>
+      <h2 class="h2" id="cfaq-title" style="margin:14px 0 18px">Питання про {{ c.name|lower }}</h2>
+      <p class="muted">Не знайшли відповідь? Напишіть — проконсультуємо і підберемо рішення.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:20px"><a class="msg-btn msg-btn--tg" href="{{ S.telegram }}" target="_blank" rel="noopener"><svg><use href="#i-telegram"/></svg>Telegram</a><a class="msg-btn msg-btn--viber" href="{{ S.viber }}"><svg><use href="#i-viber"/></svg>Viber</a></div>
+    </div>
+    <div class="faq__list">
+      {% for q, a in c.faq %}<details {% if loop.first %}open{% endif %}><summary>{{ q }}<i aria-hidden="true"></i></summary><div class="faq__answer"><p>{{ a }}</p></div></details>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% set lead_title = 'Розрахуємо вартість під ваше завдання' %}
+{% set lead_type = 'Консультація: ' ~ c.name %}
+{% include 'partials/lead_section.html' %}
+{% endblock %}

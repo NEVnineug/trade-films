@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block main %}
+{% call m.page_head(crumbs, y.title if (y.y|string) in y.title else (y.y ~ ' · ' ~ y.title), '', R) %}
+<div class="page-head__meta"><span><svg><use href="#i-flag"/></svg>{{ y.tag }}</span><span><svg><use href="#i-eye"/></svg>{{ imgs|length }} фото</span></div>
+<nav class="subcats" aria-label="Роки">{% for yy in years_all %}<a href="{{ R }}{{ yy }}/" {% if yy == y.y %}class="is-active" aria-current="page"{% endif %}>{{ yy }}</a>{% endfor %}</nav>
+{% endcall %}
+<section class="section">
+  <div class="container">
+    <div class="prose" style="font-size:1.06rem;margin-bottom:48px">
+      {% for tag, t in text %}{% if tag == 'h3' %}<h3>{{ t }}</h3>{% else %}<p>{{ t }}</p>{% endif %}{% endfor %}
+    </div>
+    {% if imgs %}
+    <div class="gallery-grid" data-lightbox>
+      {% for im in imgs %}<a href="{{ R }}assets/img/{{ im.src }}"><img src="{{ R }}assets/img/{{ im.src }}" alt="Trade Films, {{ y.y }} — фото {{ loop.index }}" width="{{ im.w }}" height="{{ im.h }}" loading="{{ 'eager' if loop.index <= 3 else 'lazy' }}"></a>{% endfor %}
+    </div>
+    {% endif %}
+    <nav class="year-nav" aria-label="Інші роки">
+      {% if prev %}<a class="btn btn--ghost" href="{{ R }}{{ prev }}/"><svg><use href="#i-left"/></svg>{{ prev }}</a>{% else %}<span></span>{% endif %}
+      <a class="link-arrow" href="{{ R }}pro-nas/#history">Вся історія</a>
+      {% if next %}<a class="btn btn--ghost" href="{{ R }}{{ next }}/">{{ next }}<svg><use href="#i-right"/></svg></a>{% else %}<span></span>{% endif %}
+    </nav>
+  </div>
+</section>
+{% include 'partials/lead_section.html' %}
+{% endblock %}

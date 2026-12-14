@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block main %}
+{% call m.page_head(crumbs, 'Прайс-листи', 'Актуальні ціни на плівки BRAWIX, VAVILON, XPEL, SunFlex, вінілову плівку та інструмент. Переглядайте онлайн або завантажуйте у PDF.', R) %}
+<div class="page-head__meta"><span><svg><use href="#i-pdf"/></svg>{{ prices|length }} прайс-листів у PDF</span><span><svg><use href="#i-users"/></svg>Індивідуальні умови для партнерів</span></div>
+{% endcall %}
+<section class="section">
+  <div class="container">
+    <div class="prices">
+      {% for pl in prices %}
+      <article class="pl reveal" style="--d:{{ (loop.index0 % 3) * 0.06 }}s">
+        <div class="pl__logo"><img src="{{ R }}assets/img/{{ pl.logo }}" alt="{{ pl.name }}" width="170" height="52" loading="lazy"></div>
+        <h3>{{ pl.name }}</h3>
+        <ul>{% for it in pl['items'] %}<li>{{ it }}</li>{% endfor %}</ul>
+        <div class="pl__actions">
+          <a class="btn btn--ghost btn--sm" href="{{ S.origin }}{{ pl.pdf }}" target="_blank" rel="noopener"><svg><use href="#i-eye"/></svg>Переглянути</a>
+          <a class="btn btn--teal btn--sm" href="{{ S.origin }}{{ pl.pdf }}" download><svg><use href="#i-download"/></svg>Завантажити</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="section section--tight section--bg">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div>
+        <span class="eyebrow" style="color:var(--orange)">Для студій та інсталяторів</span>
+        <h2 class="h2" style="margin-top:14px">Найкомфортніші умови співпраці для партнерів</h2>
+        <p>Залиште заявку на оптову співпрацю — менеджер розрахує вартість під ваш обсяг і підготує індивідуальну пропозицію.</p>
+      </div>
+      <div class="cta-band__actions">
+        <button class="btn btn--primary btn--lg" type="button" data-open="lead-modal" data-topic="Оптова співпраця" data-title="Оптова співпраця">Стати партнером {{ m.arrow() }}</button>
+        <div class="row on-dark">
+          <a class="msg-btn msg-btn--tg" href="{{ S.telegram }}" target="_blank" rel="noopener"><svg><use href="#i-telegram"/></svg>Telegram</a>
+          <a class="msg-btn msg-btn--viber" href="{{ S.viber }}"><svg><use href="#i-viber"/></svg>Viber</a>
+          <a class="msg-btn msg-btn--phone" href="tel:{{ S.phone }}"><svg><use href="#i-phone"/></svg>{{ S.phone_label }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% set lead_type = 'Запит прайсу / опт' %}{% set lead_topic = 'Оптова співпраця' %}
+{% include 'partials/lead_section.html' %}
+{% endblock %}
