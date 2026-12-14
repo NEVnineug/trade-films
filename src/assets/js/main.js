@@ -72,6 +72,7 @@
   /* ---------- Drawers & modals ---------- */
   var lastFocus;
   function openLayer(el) {
+    var tt = document.querySelector(".toast.is-visible"); if (tt) tt.classList.remove("is-visible");
     if (!el) return;
     lastFocus = document.activeElement;
     el.classList.add('is-open'); el.setAttribute('aria-hidden', 'false');

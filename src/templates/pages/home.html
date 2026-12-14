@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
-{% block preload %}<link rel="preload" as="image" href="{{ R }}assets/img/ui/hero-1920.webp" imagesrcset="{{ R }}assets/img/ui/hero-m.webp 900w, {{ R }}assets/img/ui/hero-1280.webp 1280w, {{ R }}assets/img/ui/hero-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">{% endblock %}
+{% block preload %}<link rel="preload" as="image" href="{{ R }}assets/img/ui/hero-m.webp" media="(max-width: 720px)" fetchpriority="high">
+<link rel="preload" as="image" href="{{ R }}assets/img/ui/hero-1920.webp" imagesrcset="{{ R }}assets/img/ui/hero-1280.webp 1280w, {{ R }}assets/img/ui/hero-1920.webp 1920w" imagesizes="100vw" media="(min-width: 721px)" fetchpriority="high">{% endblock %}
 {% block main %}
 
 {# ================= HERO ================= #}

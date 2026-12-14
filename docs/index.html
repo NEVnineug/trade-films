@@ -20,7 +20,8 @@
 <link rel="preload" href="assets/fonts/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/opensans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://trade-films.com" crossorigin>
-<link rel="preload" as="image" href="assets/img/ui/hero-1920.webp" imagesrcset="assets/img/ui/hero-m.webp 900w, assets/img/ui/hero-1280.webp 1280w, assets/img/ui/hero-1920.webp 1920w" imagesizes="100vw" fetchpriority="high"><link rel="stylesheet" href="assets/css/site.css?v=b9d99179">
+<link rel="preload" as="image" href="assets/img/ui/hero-m.webp" media="(max-width: 720px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/ui/hero-1920.webp" imagesrcset="assets/img/ui/hero-1280.webp 1280w, assets/img/ui/hero-1920.webp 1920w" imagesizes="100vw" media="(min-width: 721px)" fetchpriority="high"><link rel="stylesheet" href="assets/css/site.css?v=620df59b">
 <script>window.TF_CONFIG={leadEndpoint:'api/lead.php',telegram:'https://t.me/trade_films',viber:'viber://chat?number=%2B380675157583',phone:'+380674231341',phoneLabel:'+38 067 423 13 41'};</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Trade Films", "url": "https://trade-films.com/", "logo": "https://trade-films.com/assets/img/ui/icon-512.png", "email": "tradefilms.ukraine@gmail.com", "telephone": "+380674231341", "sameAs": ["https://instagram.com/trade_films/", "https://www.facebook.com/tradefilms.com.ua/", "https://www.youtube.com/channel/UCk2dZiAky5BLyv85LIdKScg/featured", "https://www.tiktok.com/@brawix_films"], "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": 42}, "address": {"@type": "PostalAddress", "addressLocality": "Київ", "streetAddress": "вул. Костянтинівська, 71", "addressCountry": "UA"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Як швидко ви відправляєте замовлення?", "acceptedAnswer": {"@type": "Answer", "text": "Замовлення приймаємо та відправляємо щодня (крім неділі) у день оформлення до 18:00 включно — Новою Поштою. У Києві, Тернополі, Дніпрі та Одесі можлива адресна доставка кур’єром компанії: 15–60 хвилин після підтвердження замовлення залежно від місцезнаходження. Якщо замовлення оформлено в неділю або святковий день, надсилання відбувається наступного робочого дня."}}, {"@type": "Question", "name": "Як упаковується плівка на відріз?", "acceptedAnswer": {"@type": "Answer", "text": "Уся плівка на відріз доставляється у міцних тубусах, які захищають її від пошкоджень під час транспортування."}}, {"@type": "Question", "name": "Які способи оплати доступні?", "acceptedAnswer": {"@type": "Answer", "text": "Оплата при отриманні (грошовий переказ НП), на розрахунковий рахунок (у тому числі з ПДВ для юридичних осіб), готівкою або онлайн."}}, {"@type": "Question", "name": "Чи можна повернути або обміняти товар?", "acceptedAnswer": {"@type": "Answer", "text": "Так, протягом 14 днів, якщо збережено товарний вигляд і розрахунковий документ — згідно із Законом України «Про захист прав споживачів». Важливо: відрізний погонажний матеріал, нарізаний під ваш розмір, поверненню та обміну не підлягає (крім заводського дефекту)."}}, {"@type": "Question", "name": "Чи доставляєте ви за кордон?", "acceptedAnswer": {"@type": "Answer", "text": "Так. Окрім офісів в Україні, ми маємо офіси в Німеччині, Грузії, Латвії та Литві і доставляємо продукцію в будь‑яку точку Європи."}}, {"@type": "Question", "name": "Де взяти лекала (викрійки) під моє авто?", "acceptedAnswer": {"@type": "Answer", "text": "У нас велика база лекал для кузова та інтер’єру авто. Оберіть марку і модель у каталозі лекал — менеджер підтвердить наявність і вартість викрійки."}}]}</script>
@@ -913,13 +914,13 @@
 <form data-lead="Замовлення з кошика" data-cart novalidate data-success-title="Замовлення прийнято!" data-success-text="Менеджер зв’яжеться з вами, підтвердить наявність, вартість у гривні та доставку. У робочий час — протягом години.">
 <div class="form-grid">
 <div class="field">
-<label for="f-name-6131">Ім&#39;я <span class="req">*</span></label>
-<input class="input" id="f-name-6131" name="name" type="text" required autocomplete="name"   >
+<label for="f-name-4278">Ім&#39;я <span class="req">*</span></label>
+<input class="input" id="f-name-4278" name="name" type="text" required autocomplete="name"   >
 <span class="field__error">Заповніть це поле</span>
 </div>
 <div class="field">
-<label for="f-phone-2921">Телефон <span class="req">*</span></label>
-<input class="input" id="f-phone-2921" name="phone" type="tel" required autocomplete="tel" placeholder="+380 (__) ___-__-__" inputmode="tel" >
+<label for="f-phone-2883">Телефон <span class="req">*</span></label>
+<input class="input" id="f-phone-2883" name="phone" type="tel" required autocomplete="tel" placeholder="+380 (__) ___-__-__" inputmode="tel" >
 <span class="field__error">Вкажіть коректний номер телефону</span>
 </div>
 <div class="field full"><label for="c-city">Місто</label><input class="input" id="c-city" name="city" data-label="Місто" autocomplete="address-level2"></div>
@@ -1034,6 +1035,6 @@
 </div>
 </div>
 </div>
-<script src="assets/js/main.js?v=b9d99179" defer></script>
+<script src="assets/js/main.js?v=620df59b" defer></script>
 </body>
 </html>
